@@ -1,0 +1,20 @@
+# Copiar aquesta carpeta al servidor i executar: docker compose up -d
+services:
+  app:
+    # canvia-ho pel teu usuari de Docker Hub
+    image: ${DOCKER_HUB_USERNAME:-polmapa}/tasks-laravel:latest
+    container_name: laravel_app
+    restart: unless-stopped
+    expose:
+      - "9000"
+
+  web:
+    image: nginx:alpine
+    container_name: laravel_web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-80}:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
